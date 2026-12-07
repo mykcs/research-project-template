@@ -343,3 +343,32 @@ def test_unmarked_combined_project_is_not_misclassified_as_code(tmp_path: Path) 
     assert report["status"] == "PASS"
     assert report["repository_profile"] == "UNKNOWN"
     assert report["handoff_readiness"] == "NOT_VERIFIED"
+
+
+def test_data_profile_needs_no_code_or_website_and_privacy_optional(tmp_path: Path) -> None:
+    write_profile(tmp_path, "data")
+    report = audit_handoff(tmp_path)
+    assert report["repository_profile"] == "data"
+    assert report["status"] == "PASS"
+    assert report["privacy_document"] == "NOT_DECLARED"
+    assert report["privacy_access_verification"] == "NOT_VERIFIED"
+    (tmp_path / "PRIVACY.md").write_text("# Privacy\nOwner only.\n")
+    report = audit_handoff(tmp_path)
+    assert report["status"] == "PASS"
+    assert report["privacy_document"] == "PRESENT"
+    assert report["privacy_access_verification"] == "NOT_VERIFIED"
+
+
+def test_data_profile_does_not_excuse_website_layout(tmp_path: Path) -> None:
+    write_profile(tmp_path, "data")
+    (tmp_path / "website").mkdir()
+    assert audit_handoff(tmp_path)["status"] == "FAIL"
+
+
+def test_privacy_is_optional_for_existing_code_profile(tmp_path: Path) -> None:
+    write_profile(tmp_path, "code")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "tool.py").write_text("print('ok')\n")
+    report = audit_handoff(tmp_path)
+    assert report["status"] == "PASS"
+    assert report["privacy_document"] == "NOT_DECLARED"

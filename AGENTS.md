@@ -1,12 +1,13 @@
 # AGENTS.md
 
-先读 README、当前 Task、适用 Dev/Design/Experiments；科研问题再按需读 Research。优先复用已有接口和工具；不要为规范创建空壳。先确认 README 的仓库形态（Code、Website 或 Project）。现行自有非网站业务源码须在根 `src/`；综合项目的附属网站须在 `website/`；独立网站可采用根 `src/` 或 `website/` 子树。不因使用不同技术而强制拆仓，也不为纯网站强加 Python/科研目录。其余目录可按职责复用成熟结构，历史证据不可因迁移改写。
+先读 README、当前 Task、适用 Dev/Design/Experiments；科研问题再按需读 Research。优先复用已有接口和工具；不要为规范创建空壳。先确认 README 的仓库形态（Code、Website、Project 或数据/资产仓 Data）。Data 仓复用相同交接信息，不为模板建立空源码或网站目录。现行自有非网站业务源码须在根 `src/`；综合项目的附属网站须在 `website/`；独立网站可采用根 `src/` 或 `website/` 子树。不因使用不同技术而强制拆仓，也不为纯网站强加 Python/科研目录。其余目录可按职责复用成熟结构，历史证据不可因迁移改写。
 
 - 个人开发积极利用 Agent；多人协作提交前理解 diff、检查测试及影响，合并前按风险审阅。
 - 本 Python 示例用 `./run.sh ci` 显式准备个人环境并检查；doctor/smoke/audit 不安装。其他形态采用其实际适用的检查与构建入口。共享运行仅指定获准解释器，不写共享源码/环境、他人工作区或权限。
 - 不抢占他人计算资源；不擅自启动未授权 GPU/实机、付费 CI、公开部署或共享资源变更。
 - 实验与软件检查分层；不可用 Mock、回放、CI 或拼接视频冒充科研成功。未测试标 NOT_TESTED；audit 不等于真人交接。
 - 不提交密钥、.venv、未经许可资产及个人实验产物；合法项目资产按实际授权管理。
+- 隐私性文档 `PRIVACY.md` 为可选入口；缺失不代表允许公开，存在也不代表实际权限已验证。
 - 真实测试、接口兼容和重要 AI 贡献须有可追溯证据，未知不猜。协作规范为 [Dev 标准](docs/dev/RESEARCH_COLLABORATION_STANDARD.md)。
 
 ## 仓库公开授权
