@@ -127,9 +127,13 @@ def audit_layout(root: Path) -> tuple[str, list[str], list[str]]:
         else []
     )
     if len(declarations) > 1 or (
-        declarations and declarations[0] not in {"code", "website", "project"}
+        declarations and declarations[0] not in {"code", "website", "project", "data"}
     ):
-        return "UNKNOWN", ["Declare one valid Repository profile: code, website, or project."], []
+        return (
+            "UNKNOWN",
+            ["Declare one valid Repository profile: code, website, project, or data."],
+            [],
+        )
     source = root / "src"
     website = root / "website"
     website_present = website.exists() or website.is_symlink()
@@ -158,6 +162,8 @@ def audit_layout(root: Path) -> tuple[str, list[str], list[str]]:
         findings.append("Code profile has website/: declare project or website as appropriate.")
     if profile == "project" and not has_source(website, web=True):
         findings.append("Project profile needs actual website source under root website/.")
+    if profile == "data" and website_present:
+        findings.append("Data profile has website/: declare project or website as appropriate.")
     if profile == "website":
         root_site = has_source(source, web=True)
         nested_site = has_source(website, web=True)
@@ -225,6 +231,8 @@ def audit_handoff(root: Path = ROOT) -> dict[str, object]:
     return {
         "kind": "handoff-audit",
         "repository_profile": profile,
+        "privacy_document": "PRESENT" if (root / "PRIVACY.md").is_file() else "NOT_DECLARED",
+        "privacy_access_verification": "NOT_VERIFIED",
         "status": "FAIL" if findings else "PASS",
         "handoff_ready": False if findings or warnings else None,
         "handoff_readiness": "NOT_VERIFIED",
