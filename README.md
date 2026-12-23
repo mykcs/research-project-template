@@ -39,6 +39,8 @@ doctor/smoke 可选 `--asset-manifest` 校验可信输入的 SHA-256，`--receip
 **SHOULD（推荐）**：同一逻辑项目优先使用 Project 形态；确有独立产品生命周期、访问权限、发布边界或维护责任时，可采用独立 Code / Website 仓库，或保持成熟分仓。三种开发形态同等合法，独立数据仓复用同一文档与交接规范。README 说明实际范围和构建入口；推荐使用上方 `Repository profile: code`（可改为 `website`、`project` 或 `data`）供辅助 audit 读取。纯网站项目按真实网站工具替换本 Python 示例及检查入口，不要求 Python/uv、科研实验或空的科研目录。
 - 配置、测试、启动/辅助脚本、文档、获准的外部依赖及不可变历史实验证据可保留其职责目录；不能用这些目录规避现行源码归入 `src/`。旧命令若仍被依赖，只保留轻量委派入口；迁移须验证导入、路径、发布清单和软件回归。
 
+使用 Google AI Studio Build 的项目按 [兼容约定](docs/dev/RESEARCH_COLLABORATION_STANDARD.md#33-google-ai-studio-build-兼容按需启用) 登记实际导入根和保留入口。
+
 除上述适用的条件必需结构外，既有项目可采用等价结构与工具，不要求照搬其他目录。新项目替换模板信息，填写真实资源、命令、结果、负责人及反馈渠道；验证接手者能从干净 checkout 独立运行。共享环境仅使用管理员认可的固定版本解释器；不安装公共依赖。具体例子见 Dev。
 
 数据仓以 README 数据集卡、Task、Dev、Design、Experiments 及已有清单/验证收据说明实际职责与入口；Research、Wish、PRIVACY.md 均按需采用。真实检查可以在权威处理代码仓执行。已有数据与历史引用不为统一目录而迁移。
