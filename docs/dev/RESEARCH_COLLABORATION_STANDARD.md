@@ -70,13 +70,7 @@
 
 选择在 Build 中直接导入和编辑 Web 应用的仓库，在 Dev 文档登记实际导入根、安装与启动命令、根目录保留清单和验证状态。独立 Website 仓可直接将仓库根作为应用根。综合 Project 若采用根目录启动，可在根保留平台或工具识别所需的配置及薄入口，并将网站实现集中在 `website/`，在入口中显式引用。将导入根设在子目录前，先验证实际使用的导入和预览方式能识别该子目录。
 
-| 根目录保留对象 | 判定依据 |
-| --- | --- |
-| `metadata.json` | 项目使用 AI Studio 应用元数据或声明预览权限时，保留已经验证的位置及必要字段。 |
-| 依赖清单及实际锁文件 | 例如 `package.json` 和 `bun.lock`、`package-lock.json` 等项目现用的锁。按实际安装命令确定，维护一套依赖来源。 |
-| HTML、框架及类型配置、服务端入口 | 例如 Vite 全栈项目的 `index.html`、`vite.config.ts`、`tsconfig.json`、`server.ts`。由框架、启动脚本和已运行的项目结构共同决定。服务端入口可委派到实现目录。 |
-
-此表是常见项目配置。Google 的 Build 文档说明了 GitHub 导入、Node/npm 和应用元数据。具体根目录清单由项目实际入口和导入结果确定。新项目按所用技术栈登记即可。[Google AI Studio Build 文档](https://aistudio.google.com/docs/aistudio-build-mode#github-integration)
+根目录文件清单及 Vite 全栈七文件示例集中在 [AI Studio 开发兼容](ai-studio/README.md)。具体清单以项目实际入口和导入结果为准。
 
 移动路径前记录一个可运行基线。变更后用干净检出验证锁定依赖安装、构建、服务启动和代表性页面或接口，再在私有 AI Studio 工作区实测导入及预览。分别记录本地与云端结果。只有本地证据时写明云端待测。项目正式代码和素材通过 GitHub 分支与 PR 交接，对话临时产物留在本地或备份中。涉及私有资料时沿用项目已有访问边界。
 
